@@ -7,10 +7,9 @@ public enum Color {
     public Color opponent() {
         if (this == BLACK) {
             return WHITE;
-        }
-        else {
+        } else {
             return BLACK;
         }
-        
+
     }
 }

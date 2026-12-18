@@ -3,12 +3,14 @@ package reversi;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
-
 public class ColorTest {
-    @Test void opponentOfBlackIsWhite() {
+    @Test
+    void opponentOfBlackIsWhite() {
         assertEquals(Color.WHITE, Color.BLACK.opponent());
     }
-    @Test void opponentOfWhiteIsBlack() {
+
+    @Test
+    void opponentOfWhiteIsBlack() {
         assertEquals(Color.BLACK, Color.WHITE.opponent());
     }
 }
