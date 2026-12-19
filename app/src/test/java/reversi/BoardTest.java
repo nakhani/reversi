@@ -5,7 +5,7 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoardTest {
-    private final Board board = new Board();
+    private final Board board = new Board();    // Arrange: Create a new instance of the Board class for testing
 
     @Test
     void startingBoardHasWhiteDiscAtTopLeftOfCenter() {
@@ -70,5 +70,12 @@ class BoardTest {
     @Test
     void columnEightIsOffBoard() {
         assertFalse(board.contains(new Position(0, 8)));
+    }
+
+    @Test
+    void placedDiscAppearsOnBoard() {
+        board.place(new Position(2, 3), Color.BLACK);   // Act: Place a black disc at position (2, 3)
+
+        assertEquals(Optional.of(Color.BLACK), board.colorAt(new Position(2, 3)));   // Assert: Verify that the disc is now present at that position
     }
 }

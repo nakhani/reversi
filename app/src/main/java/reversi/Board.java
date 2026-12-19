@@ -19,6 +19,10 @@ public class Board {
         return Optional.ofNullable(discs.get(position));
     }
 
+    public void place(Position position, Color color) {
+        discs.put(position, color);
+    }
+
     public boolean contains(Position position) {
         return position.row() >= 0 && position.row() < SIZE
                 && position.col() >= 0 && position.col() < SIZE;
