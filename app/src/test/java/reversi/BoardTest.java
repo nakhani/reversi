@@ -5,16 +5,23 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BoardTest {
-    @Test void startingBoardHasWhiteDiscAtTopLeftOfCenter() {
-        Board board = new Board();
+    private final Board board = new Board();
+
+    @Test
+    void startingBoardHasWhiteDiscAtTopLeftOfCenter() {
+
         assertEquals(Optional.of(Color.WHITE), board.colorAt(new Position(3, 3)));
     }
-    @Test void startingBoardHasBlackDiscAtTopRightOfCenter() {
-        Board board = new Board();
+
+    @Test
+    void startingBoardHasBlackDiscAtTopRightOfCenter() {
+
         assertEquals(Optional.of(Color.BLACK), board.colorAt(new Position(3, 4)));
     }
-    @Test void startingBoardHasEmptyCorner() {
-        Board board = new Board();
+
+    @Test
+    void startingBoardHasEmptyCorner() {
+
         assertEquals(Optional.empty(), board.colorAt(new Position(0, 0)));
     }
 }
