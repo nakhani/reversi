@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 
 public class Board {
+    private static final int SIZE = 8;
     private final Map<Position, Color> discs = new HashMap<>();
 
     public Board() {
@@ -16,5 +17,10 @@ public class Board {
 
     public Optional<Color> colorAt(Position position) {
         return Optional.ofNullable(discs.get(position));
+    }
+
+    public boolean contains(Position position) {
+        return position.row() >= 0 && position.row() < SIZE
+                && position.col() >= 0 && position.col() < SIZE;
     }
 }

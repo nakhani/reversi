@@ -24,4 +24,24 @@ class BoardTest {
 
         assertEquals(Optional.empty(), board.colorAt(new Position(0, 0)));
     }
+
+    @Test
+    void cornerIsOnBoard() {
+        assertTrue(board.contains(new Position(0, 0)));
+    }
+
+    @Test
+    void negativeRowIsOffBoard() {
+        assertFalse(board.contains(new Position(-1, 0)));
+    }
+
+    @Test
+    void oppositeCornerIsOnBoard() {
+        assertTrue(board.contains(new Position(7, 7)));
+    }
+
+    @Test
+    void columnEightIsOffBoard() {
+        assertFalse(board.contains(new Position(0, 8)));
+    }
 }
