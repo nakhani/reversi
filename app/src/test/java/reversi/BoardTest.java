@@ -3,9 +3,10 @@ package reversi;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
+import java.util.List;
 
 class BoardTest {
-    private final Board board = new Board();    // Arrange: Create a new instance of the Board class for testing
+    private final Board board = new Board(); // Arrange: Create a new instance of the Board class for testing
 
     @Test
     void startingBoardHasWhiteDiscAtTopLeftOfCenter() {
@@ -74,8 +75,16 @@ class BoardTest {
 
     @Test
     void placedDiscAppearsOnBoard() {
-        board.place(new Position(2, 3), Color.BLACK);   // Act: Place a black disc at position (2, 3)
+        board.place(new Position(2, 3), Color.BLACK); // Act: Place a black disc at position (2, 3)
 
-        assertEquals(Optional.of(Color.BLACK), board.colorAt(new Position(2, 3)));   // Assert: Verify that the disc is now present at that position
+        assertEquals(Optional.of(Color.BLACK), board.colorAt(new Position(2, 3))); // Assert: Verify that the disc is
+                                                                                   // now present at that position
+    }
+
+    @Test
+    void placingBelowWhiteDiscFlipsItDownward() {
+        List<Position> flipped = board.discsToFlip(new Position(2, 3), Color.BLACK, 1, 0);
+
+        assertEquals(List.of(new Position(3, 3)), flipped);
     }
 }

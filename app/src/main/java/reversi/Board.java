@@ -1,8 +1,12 @@
 package reversi;
 
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.ArrayList;
+import java.util.List;
 
 public class Board {
     private static final int SIZE = 8;
@@ -26,5 +30,20 @@ public class Board {
     public boolean contains(Position position) {
         return position.row() >= 0 && position.row() < SIZE
                 && position.col() >= 0 && position.col() < SIZE;
+    }
+
+    public List<Position> discsToFlip(Position move, Color color, int rowDelta, int colDelta) {
+        List<Position> found = new ArrayList<>();
+        Position current = move.translate(rowDelta, colDelta);
+
+        while (colorAt(current).equals(Optional.of(color.opponent()))) {
+            found.add(current);
+            current = current.translate(rowDelta, colDelta);
+        }
+
+        if (colorAt(current).equals(Optional.of(color))) {
+            return found;
+        }
+        return List.of();
     }
 }
