@@ -6,7 +6,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 import java.util.ArrayList;
-import java.util.List;
 import java.util.Arrays;
 
 public class Board {
@@ -49,11 +48,10 @@ public class Board {
     }
 
     public List<Position> discsToFlip(Position move, Color color) {
-        return Arrays.stream(Direction.values()) // 8 directions (boxes)
-                .flatMap(direction -> discsToFlip(move, color, direction).stream()) // extract all positions to flip in
-                                                                                    // each direction and flatten them
-                                                                                    // into a single stream
-                .toList(); // one list (basket)
+        return Arrays.stream(Direction.values())
+                .flatMap(direction -> discsToFlip(move, color, direction).stream())
+
+                .toList();
     }
 
     public boolean isLegalMove(Position move, Color color) {
