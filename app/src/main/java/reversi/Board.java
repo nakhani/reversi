@@ -70,4 +70,10 @@ public class Board {
             place(position, color);
         }
     }
+
+    public long countOf(Color color) {
+        return discs.values().stream()
+                .filter(c -> c == color)
+                .count();
+    }
 }

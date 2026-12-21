@@ -150,4 +150,17 @@ class BoardTest {
 
         assertEquals(Optional.of(Color.BLACK), board.colorAt(new Position(3, 3)));
     }
+
+    @Test
+    void startingBoardHasTwoBlackDiscs() {
+        assertEquals(2, board.countOf(Color.BLACK));
+    }
+
+    @Test
+    void playingAMoveChangesDiscCounts() {
+        board.play(new Position(2, 3), Color.BLACK);
+
+        assertEquals(4, board.countOf(Color.BLACK));
+        assertEquals(1, board.countOf(Color.WHITE));
+    }
 }
