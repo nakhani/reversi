@@ -113,4 +113,13 @@ class BoardTest {
 
         assertEquals(Set.of(new Position(4, 4), new Position(4, 5)), Set.copyOf(flipped));
     }
+    @Test
+    void moveThatFlipsDiscsIsLegal() {
+        assertTrue(board.isLegalMove(new Position(2, 3), Color.BLACK));
+    }
+
+    @Test
+    void moveThatFlipsNothingIsIllegal() {
+        assertFalse(board.isLegalMove(new Position(0, 0), Color.BLACK));
+    }
 }

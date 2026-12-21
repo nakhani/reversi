@@ -54,4 +54,9 @@ public class Board {
         }
         return all;
     }
+
+    public boolean isLegalMove(Position move, Color color) {
+        List<Position> discsToFlip = discsToFlip(move, color);
+        return !discsToFlip.isEmpty();
+    }
 }
