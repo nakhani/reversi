@@ -128,4 +128,12 @@ class BoardTest {
 
         assertFalse(board.isLegalMove(new Position(4, 4), Color.BLACK));
     }
+
+    @Test
+    void moveOutsideBoardIsIllegal() {
+        board.place(new Position(0, 3), Color.WHITE);
+        board.place(new Position(1, 3), Color.BLACK);
+
+        assertFalse(board.isLegalMove(new Position(-1, 3), Color.BLACK));
+    }
 }
