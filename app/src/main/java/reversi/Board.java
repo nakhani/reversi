@@ -56,6 +56,9 @@ public class Board {
     }
 
     public boolean isLegalMove(Position move, Color color) {
+        if (colorAt(move).isPresent()) {
+            return false; // The square is already occupied
+        }
         List<Position> discsToFlip = discsToFlip(move, color);
         return !discsToFlip.isEmpty();
     }

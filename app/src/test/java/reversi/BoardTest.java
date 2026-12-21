@@ -122,4 +122,10 @@ class BoardTest {
     void moveThatFlipsNothingIsIllegal() {
         assertFalse(board.isLegalMove(new Position(0, 0), Color.BLACK));
     }
+    @Test
+    void moveOnOccupiedSquareIsIllegal() {
+        board.place(new Position(2, 2), Color.BLACK);
+
+        assertFalse(board.isLegalMove(new Position(4, 4), Color.BLACK));
+    }
 }
