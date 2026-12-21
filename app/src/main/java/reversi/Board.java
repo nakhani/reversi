@@ -59,7 +59,7 @@ public class Board {
         if (!contains(move) || colorAt(move).isPresent()) {
             return false; // The square is either off the board or already occupied
         }
-        List<Position> discsToFlip = discsToFlip(move, color);
-        return !discsToFlip.isEmpty();
+        List<Position> flipped = discsToFlip(move, color);
+        return !flipped.isEmpty();
     }
 }
