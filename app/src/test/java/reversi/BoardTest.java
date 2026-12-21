@@ -4,6 +4,7 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 import java.util.List;
+import java.util.Set;
 
 class BoardTest {
     private final Board board = new Board(); // Arrange: Create a new instance of the Board class for testing
@@ -102,5 +103,14 @@ class BoardTest {
         List<Position> flipped = board.discsToFlip(new Position(0, 1), Color.BLACK, Direction.LEFT);
 
         assertEquals(List.of(), flipped);
+    }
+    @Test
+    void moveFlipsDiscsInSeveralDirections() {
+        board.place(new Position(4, 5), Color.WHITE);
+        board.place(new Position(3, 6), Color.BLACK);
+
+        List<Position> flipped = board.discsToFlip(new Position(5, 4), Color.BLACK);
+
+        assertEquals(Set.of(new Position(4, 4), new Position(4, 5)), Set.copyOf(flipped));
     }
 }

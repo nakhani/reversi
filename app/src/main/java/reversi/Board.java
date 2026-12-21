@@ -46,4 +46,12 @@ public class Board {
         }
         return List.of();
     }
+
+    public List<Position> discsToFlip(Position move, Color color) {
+        List<Position> all = new ArrayList<>();
+        for (Direction direction : Direction.values()) {
+            all.addAll(discsToFlip(move, color, direction));
+        }
+        return all;
+    }
 }
