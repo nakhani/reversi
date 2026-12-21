@@ -136,4 +136,18 @@ class BoardTest {
 
         assertFalse(board.isLegalMove(new Position(-1, 3), Color.BLACK));
     }
+
+    @Test
+    void playPutsDiscOnChosenSquare() {
+        board.play(new Position(2, 3), Color.BLACK);
+
+        assertEquals(Optional.of(Color.BLACK), board.colorAt(new Position(2, 3)));
+    }
+
+    @Test
+    void playFlipsSandwichedDiscs() {
+        board.play(new Position(2, 3), Color.BLACK);
+
+        assertEquals(Optional.of(Color.BLACK), board.colorAt(new Position(3, 3)));
+    }
 }

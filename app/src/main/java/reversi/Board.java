@@ -62,4 +62,12 @@ public class Board {
         List<Position> flipped = discsToFlip(move, color);
         return !flipped.isEmpty();
     }
+
+    public void play(Position move, Color color) {
+        List<Position> flipped = discsToFlip(move, color);
+        place(move, color);
+        for (Position position : flipped) {
+            place(position, color);
+        }
+    }
 }
