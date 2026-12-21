@@ -83,14 +83,14 @@ class BoardTest {
 
     @Test
     void placingBelowWhiteDiscFlipsItDownward() {
-        List<Position> flipped = board.discsToFlip(new Position(2, 3), Color.BLACK, 1, 0);
+        List<Position> flipped = board.discsToFlip(new Position(2, 3), Color.BLACK, Direction.DOWN);
 
         assertEquals(List.of(new Position(3, 3)), flipped);
     }
 
     @Test
     void noDiscsFlipWhenLineEndsWithEmptySquare() {
-        List<Position> flipped = board.discsToFlip(new Position(5, 5), Color.BLACK, -1, -1);
+        List<Position> flipped = board.discsToFlip(new Position(5, 5), Color.BLACK, Direction.UP_LEFT);
 
         assertEquals(List.of(), flipped);
     }
@@ -99,7 +99,7 @@ class BoardTest {
     void noDiscsFlipWhenLineReachesEdge() {
         board.place(new Position(0, 0), Color.WHITE);
 
-        List<Position> flipped = board.discsToFlip(new Position(0, 1), Color.BLACK, 0, -1);
+        List<Position> flipped = board.discsToFlip(new Position(0, 1), Color.BLACK, Direction.LEFT);
 
         assertEquals(List.of(), flipped);
     }

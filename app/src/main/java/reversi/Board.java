@@ -32,13 +32,13 @@ public class Board {
                 && position.col() >= 0 && position.col() < SIZE;
     }
 
-    public List<Position> discsToFlip(Position move, Color color, int rowDelta, int colDelta) {
+    public List<Position> discsToFlip(Position move, Color color, Direction direction) {
         List<Position> found = new ArrayList<>();
-        Position current = move.translate(rowDelta, colDelta);
+        Position current = move.translate(direction.rowDelta(), direction.colDelta());
 
         while (colorAt(current).equals(Optional.of(color.opponent()))) {
             found.add(current);
-            current = current.translate(rowDelta, colDelta);
+            current = current.translate(direction.rowDelta(), direction.colDelta());
         }
 
         if (colorAt(current).equals(Optional.of(color))) {
