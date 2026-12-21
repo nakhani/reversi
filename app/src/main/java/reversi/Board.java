@@ -5,7 +5,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
-import java.util.ArrayList;
 import java.util.Arrays;
 
 public class Board {
@@ -50,13 +49,12 @@ public class Board {
     public List<Position> discsToFlip(Position move, Color color) {
         return Arrays.stream(Direction.values())
                 .flatMap(direction -> discsToFlip(move, color, direction).stream())
-
                 .toList();
     }
 
     public boolean isLegalMove(Position move, Color color) {
         if (!contains(move) || colorAt(move).isPresent()) {
-            return false; // The square is either off the board or already occupied
+            return false; 
         }
         List<Position> flipped = discsToFlip(move, color);
         return !flipped.isEmpty();
