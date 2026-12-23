@@ -17,4 +17,9 @@ class GameTest {
 
         assertEquals(Color.WHITE, game.currentPlayer());
     }
+
+    @Test
+    void illegalMoveIsRejected() {
+        assertThrows(IllegalArgumentException.class, () -> game.play(new Position(0, 0)));
+    }
 }
