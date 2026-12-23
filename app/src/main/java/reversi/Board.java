@@ -5,6 +5,7 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.stream.IntStream;
 import java.util.Arrays;
 
 public class Board {
@@ -72,5 +73,12 @@ public class Board {
         return discs.values().stream()
                 .filter(c -> c == color)
                 .count();
+    }
+
+    public List<Position> legalMoves(Color color) {
+        return IntStream.range(0, SIZE).boxed()
+                .flatMap(row -> IntStream.range(0, SIZE).mapToObj(col -> new Position(row, col)))
+                .filter(position ->isLegalMove(position, color))
+                .toList();
     }
 }

@@ -163,4 +163,11 @@ class BoardTest {
         assertEquals(4, board.countOf(Color.BLACK));
         assertEquals(1, board.countOf(Color.WHITE));
     }
+
+    @Test
+    void blackHasFourLegalMovesAtStart() {
+        assertEquals(
+                Set.of(new Position(2, 3), new Position(3, 2), new Position(4, 5), new Position(5, 4)),
+                Set.copyOf(board.legalMoves(Color.BLACK)));
+    }
 }

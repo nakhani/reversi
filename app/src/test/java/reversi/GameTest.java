@@ -3,6 +3,8 @@ package reversi;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.Set;
+
 class GameTest {
     private final Game game = new Game();
 
@@ -30,4 +32,6 @@ class GameTest {
 
         assertEquals(Color.BLACK, game.currentPlayer());
     }
+
+
 }

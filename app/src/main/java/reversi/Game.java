@@ -1,5 +1,6 @@
 package reversi;
 
+
 public class Game {
     private final Board board = new Board();
     private Color currentPlayer = Color.BLACK;
@@ -17,4 +18,5 @@ public class Game {
 
         currentPlayer = currentPlayer.opponent();
     }
+
 }
