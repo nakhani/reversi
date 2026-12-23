@@ -22,4 +22,12 @@ class GameTest {
     void illegalMoveIsRejected() {
         assertThrows(IllegalArgumentException.class, () -> game.play(new Position(0, 0)));
     }
+
+    @Test
+    void moveIsAppliedToBoard() {
+        game.play(new Position(2, 3));   // black
+        game.play(new Position(2, 2));   // white: only if the previous move was actually made
+
+        assertEquals(Color.BLACK, game.currentPlayer());
+    }
 }
