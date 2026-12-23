@@ -2,8 +2,16 @@ package reversi;
 
 
 public class Game {
-    private final Board board = new Board();
+    private final Board board;
     private Color currentPlayer = Color.BLACK;
+
+    public Game() {
+        this(new Board());
+    }
+
+    public Game(Board board) {
+        this.board = board;
+    }
 
     public Color currentPlayer() {
         return currentPlayer;
@@ -16,7 +24,9 @@ public class Game {
 
         board.play(move, currentPlayer);
 
-        currentPlayer = currentPlayer.opponent();
+       if (!board.legalMoves(currentPlayer.opponent()).isEmpty()) { 
+            currentPlayer = currentPlayer.opponent();
+        }
     }
 
 }

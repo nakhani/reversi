@@ -55,7 +55,7 @@ public class Board {
 
     public boolean isLegalMove(Position move, Color color) {
         if (!contains(move) || colorAt(move).isPresent()) {
-            return false; 
+            return false;
         }
         List<Position> flipped = discsToFlip(move, color);
         return !flipped.isEmpty();
@@ -78,7 +78,7 @@ public class Board {
     public List<Position> legalMoves(Color color) {
         return IntStream.range(0, SIZE).boxed()
                 .flatMap(row -> IntStream.range(0, SIZE).mapToObj(col -> new Position(row, col)))
-                .filter(position ->isLegalMove(position, color))
+                .filter(position -> isLegalMove(position, color))
                 .toList();
     }
 }
