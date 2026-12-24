@@ -9,17 +9,20 @@ public class BoardFormatter {
         for (int row = 0; row < Board.SIZE; row++) {
             text.append(row + 1).append(' ');
             for (int col = 0; col < Board.SIZE; col++) {
-                Optional<Color> color = board.colorAt(new Position(row, col));
-                if (color.isEmpty()) {
-                    text.append('.');
-                } else if (color.get() == Color.BLACK) {
-                    text.append('B');
-                } else {
-                    text.append('W');
-                }
+                text.append(symbol(board.colorAt(new Position(row, col))));
             }
             text.append("\n");
         }
         return text.toString();
+    }
+
+    private String symbol(Optional<Color> color) {
+        if (color.isEmpty()) {
+            return ".";
+        }
+        if (color.get() == Color.BLACK) {
+            return "B";
+        }
+        return "W";
     }
 }
