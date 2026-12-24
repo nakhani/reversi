@@ -1,6 +1,5 @@
 package reversi;
 
-
 public class Game {
     private final Board board;
     private Color currentPlayer = Color.BLACK;
@@ -17,6 +16,11 @@ public class Game {
         return currentPlayer;
     }
 
+    public boolean isOver() {
+    return false;
+    
+    }
+
     public void play(Position move) {
         if (!board.isLegalMove(move, currentPlayer)) {
             throw new IllegalArgumentException("Illegal move");
@@ -24,7 +28,7 @@ public class Game {
 
         board.play(move, currentPlayer);
 
-       if (!board.legalMoves(currentPlayer.opponent()).isEmpty()) { 
+        if (!board.legalMoves(currentPlayer.opponent()).isEmpty()) {
             currentPlayer = currentPlayer.opponent();
         }
     }

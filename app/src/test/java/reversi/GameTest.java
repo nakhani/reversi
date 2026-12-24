@@ -47,4 +47,9 @@ class GameTest {
         assertEquals(Color.BLACK, customGame.currentPlayer());
     }
 
+    @Test
+    void newGameIsNotOver() {
+        assertFalse(game.isOver());
+    }
+
 }
