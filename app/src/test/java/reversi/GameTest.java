@@ -52,4 +52,14 @@ class GameTest {
         assertFalse(game.isOver());
     }
 
+    @Test
+    void gameIsOverWhenNoPlayerCanMove() {
+        Board board = new Board();
+        board.place(new Position(3, 3), Color.BLACK);
+        board.place(new Position(4, 4), Color.BLACK);
+        Game customGame = new Game(board);
+
+        assertTrue(customGame.isOver());
+    }
+
 }

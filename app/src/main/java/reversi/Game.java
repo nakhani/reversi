@@ -17,8 +17,7 @@ public class Game {
     }
 
     public boolean isOver() {
-    return false;
-    
+        return board.legalMoves(currentPlayer).isEmpty() && board.legalMoves(currentPlayer.opponent()).isEmpty();
     }
 
     public void play(Position move) {
