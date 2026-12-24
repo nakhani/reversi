@@ -9,7 +9,7 @@ import java.util.stream.IntStream;
 import java.util.Arrays;
 
 public class Board {
-    private static final int SIZE = 8;
+    public static final int SIZE = 8;
     private final Map<Position, Color> discs = new HashMap<>();
 
     public Board() {
