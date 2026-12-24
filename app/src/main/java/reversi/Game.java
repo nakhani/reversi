@@ -23,7 +23,12 @@ public class Game {
     }
 
     public Optional<Color> winner() {
-        return Optional.of(Color.BLACK); 
+        long black = board.countOf(Color.BLACK);
+        long white = board.countOf(Color.WHITE);
+        if (black > white) {
+            return Optional.of(Color.BLACK);
+        }
+        return Optional.of(Color.WHITE);
     }
 
     public void play(Position move) {
