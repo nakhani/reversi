@@ -3,6 +3,8 @@ package reversi;
 import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
+import java.util.Optional;
+
 class GameTest {
     private final Game game = new Game();
 
@@ -60,6 +62,16 @@ class GameTest {
         Game customGame = new Game(board);
 
         assertTrue(customGame.isOver());
+    }
+
+    @Test
+    void playerWithMoreDiscsWins() {
+        Board board = new Board();
+        board.place(new Position(3, 3), Color.BLACK);
+        board.place(new Position(4, 4), Color.BLACK);
+        Game customGame = new Game(board);
+
+        assertEquals(Optional.of(Color.BLACK), customGame.winner());
     }
 
 }

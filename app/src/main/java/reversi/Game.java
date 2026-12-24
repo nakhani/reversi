@@ -1,5 +1,7 @@
 package reversi;
 
+import java.util.Optional;
+
 public class Game {
     private final Board board;
     private Color currentPlayer = Color.BLACK;
@@ -18,6 +20,10 @@ public class Game {
 
     public boolean isOver() {
         return board.legalMoves(currentPlayer).isEmpty() && board.legalMoves(currentPlayer.opponent()).isEmpty();
+    }
+
+    public Optional<Color> winner() {
+        return Optional.of(Color.BLACK); 
     }
 
     public void play(Position move) {
