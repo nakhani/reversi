@@ -77,11 +77,16 @@ class GameTest {
     @Test
     void whiteWinsWithMoreDiscs() {
         Board board = new Board();
-        board.place(new Position(3, 3), Color.WHITE);
-        board.place(new Position(4, 4), Color.WHITE);
+        board.place(new Position(3, 4), Color.WHITE);
+        board.place(new Position(4, 3), Color.WHITE);
         Game customGame = new Game(board);
 
         assertEquals(Optional.of(Color.WHITE), customGame.winner());
+    }
+
+    @Test
+    void equalDiscCountIsADraw() {
+        assertEquals(Optional.empty(), game.winner());
     }
 
 }

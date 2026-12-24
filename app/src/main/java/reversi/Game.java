@@ -28,7 +28,10 @@ public class Game {
         if (black > white) {
             return Optional.of(Color.BLACK);
         }
-        return Optional.of(Color.WHITE);
+        if (white > black) {
+            return Optional.of(Color.WHITE);
+        }
+        return Optional.empty();
     }
 
     public void play(Position move) {
