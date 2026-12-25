@@ -21,5 +21,8 @@ public class App {
                 System.out.println("Invalid move, try again.");
             }
         }
+        System.out.print(formatter.format(board));
+        System.out.println("Black: " + board.countOf(Color.BLACK) + ", White: " + board.countOf(Color.WHITE));
+        System.out.println(game.winner().map(color -> color + " wins!").orElse("Draw!"));
     }
 }
