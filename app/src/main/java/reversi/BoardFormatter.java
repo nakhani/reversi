@@ -6,12 +6,10 @@ import java.util.stream.IntStream;
 
 public class BoardFormatter {
     public String format(Board board) {
-        StringBuilder text = new StringBuilder();
-        text.append("  abcdefgh\n");
-        for (int row = 0; row < Board.SIZE; row++) {
-            text.append(formatRow(board, row));
-        }
-        return text.toString();
+
+        return "  abcdefgh\n" + IntStream.range(0, Board.SIZE)
+                .mapToObj(row -> formatRow(board, row))
+                .collect(Collectors.joining());
     }
 
     private String formatRow(Board board, int row) {
