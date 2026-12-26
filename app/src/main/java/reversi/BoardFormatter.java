@@ -6,7 +6,6 @@ import java.util.stream.IntStream;
 
 public class BoardFormatter {
     public String format(Board board, Color player) {
-
         return "  a b c d e f g h\n" + IntStream.range(0, Board.SIZE)
                 .mapToObj(row -> formatRow(board, row, player))
                 .collect(Collectors.joining());
