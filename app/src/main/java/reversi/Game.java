@@ -49,7 +49,7 @@ public class Game {
     public long score(Color color) {
         long discs = board.countOf(color);
         if (winner().equals(Optional.of(color))) {
-            long empty = Board.SIZE * Board.SIZE - board.countOf(Color.BLACK) - board.countOf(Color.WHITE);
+            long empty = board.emptyCount();
             return discs + empty;
         }
         return discs;
