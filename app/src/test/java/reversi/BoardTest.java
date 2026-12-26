@@ -1,10 +1,14 @@
 package reversi;
 
-import java.util.Optional;
-import org.junit.jupiter.api.Test;
-import static org.junit.jupiter.api.Assertions.*;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
+
+import org.junit.jupiter.api.Test;
 
 class BoardTest {
     private final Board board = new Board(); // Arrange: Create a new instance of the Board class for testing
@@ -104,6 +108,7 @@ class BoardTest {
 
         assertEquals(List.of(), flipped);
     }
+
     @Test
     void moveFlipsDiscsInSeveralDirections() {
         board.place(new Position(4, 5), Color.WHITE);
@@ -113,6 +118,7 @@ class BoardTest {
 
         assertEquals(Set.of(new Position(4, 4), new Position(4, 5)), Set.copyOf(flipped));
     }
+
     @Test
     void moveThatFlipsDiscsIsLegal() {
         assertTrue(board.isLegalMove(new Position(2, 3), Color.BLACK));
@@ -122,6 +128,7 @@ class BoardTest {
     void moveThatFlipsNothingIsIllegal() {
         assertFalse(board.isLegalMove(new Position(0, 0), Color.BLACK));
     }
+
     @Test
     void moveOnOccupiedSquareIsIllegal() {
         board.place(new Position(2, 2), Color.BLACK);
