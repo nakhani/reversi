@@ -34,11 +34,11 @@ public class Board {
 
     public List<Position> discsToFlip(Position move, Color color, Direction direction) {
         List<Position> found = new ArrayList<>();
-        Position current = move.translate(direction.rowDelta(), direction.colDelta());
+        Position current = move.translate(direction);
 
         while (colorAt(current).equals(Optional.of(color.opponent()))) {
             found.add(current);
-            current = current.translate(direction.rowDelta(), direction.colDelta());
+            current = current.translate(direction);
         }
 
         if (colorAt(current).equals(Optional.of(color))) {
