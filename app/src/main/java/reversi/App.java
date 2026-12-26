@@ -9,20 +9,21 @@ public class App {
         Game game = new Game(board);
         BoardFormatter formatter = new BoardFormatter();
         MoveParser parser = new MoveParser();
-        Scanner scanner = new Scanner(System.in);
+        try (Scanner scanner = new Scanner(System.in)) {
 
-        while (!game.isOver()) {
-            System.out.print(formatter.format(board));
-            System.out.print(game.currentPlayer() + " to move: ");
-            String input = scanner.nextLine();
-            try {
-                game.play(parser.parse(input));
-            } catch (IllegalArgumentException e) {
-                System.out.println("Invalid move, try again.");
+            while (!game.isOver()) {
+                System.out.print(formatter.format(board, game.currentPlayer()));
+                System.out.print(game.currentPlayer() + " to move: ");
+                String input = scanner.nextLine();
+                try {
+                    game.play(parser.parse(input));
+                } catch (IllegalArgumentException e) {
+                    System.out.println("Invalid move, try again.");
+                }
             }
+            System.out.print(formatter.format(board, game.currentPlayer()));
+            System.out.println("Black: " + board.countOf(Color.BLACK) + ", White: " + board.countOf(Color.WHITE));
+            System.out.println(game.winner().map(color -> color + " wins!").orElse("Draw!"));
         }
-        System.out.print(formatter.format(board));
-        System.out.println("Black: " + board.countOf(Color.BLACK) + ", White: " + board.countOf(Color.WHITE));
-        System.out.println(game.winner().map(color -> color + " wins!").orElse("Draw!"));
     }
 }
