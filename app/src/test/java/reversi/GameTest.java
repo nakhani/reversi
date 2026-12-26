@@ -89,4 +89,14 @@ class GameTest {
         assertEquals(Optional.empty(), game.winner());
     }
 
+    @Test
+    void winnerGetsTheEmptySquares() {
+        Board board = new Board();
+        board.place(new Position(3, 3), Color.BLACK);
+        board.place(new Position(4, 4), Color.BLACK);
+        Game customGame = new Game(board);
+
+        assertEquals(64, customGame.score(Color.BLACK));
+    }
+
 }
