@@ -81,4 +81,8 @@ public class Board {
                 .filter(position -> isLegalMove(position, color))
                 .toList();
     }
+
+    public long emptyCount() {
+        return SIZE * SIZE - discs.size();
+    }
 }

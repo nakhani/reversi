@@ -170,4 +170,9 @@ class BoardTest {
                 Set.of(new Position(2, 3), new Position(3, 2), new Position(4, 5), new Position(5, 4)),
                 Set.copyOf(board.legalMoves(Color.BLACK)));
     }
+
+    @Test
+    void startingBoardHasSixtyEmptySquares() {
+        assertEquals(60, board.emptyCount());
+    }
 }
