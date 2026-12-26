@@ -8,6 +8,15 @@ import java.util.Optional;
 class GameTest {
     private final Game game = new Game();
 
+    private Game gameWhereAllDiscsAre(Color color) {
+        Board board = new Board();
+        board.place(new Position(3, 3), color);
+        board.place(new Position(3, 4), color);
+        board.place(new Position(4, 3), color);
+        board.place(new Position(4, 4), color);
+        return new Game(board);
+    }
+
     @Test
     void blackMovesFirst() {
         assertEquals(Color.BLACK, game.currentPlayer());
@@ -27,8 +36,8 @@ class GameTest {
 
     @Test
     void moveIsAppliedToBoard() {
-        game.play(new Position(2, 3)); // black
-        game.play(new Position(2, 2)); // white: only if the previous move was actually made
+        game.play(new Position(2, 3));
+        game.play(new Position(2, 2));
 
         assertEquals(Color.BLACK, game.currentPlayer());
     }
@@ -56,32 +65,17 @@ class GameTest {
 
     @Test
     void gameIsOverWhenNoPlayerCanMove() {
-        Board board = new Board();
-        board.place(new Position(3, 3), Color.BLACK);
-        board.place(new Position(4, 4), Color.BLACK);
-        Game customGame = new Game(board);
-
-        assertTrue(customGame.isOver());
+        assertTrue(gameWhereAllDiscsAre(Color.BLACK).isOver());
     }
 
     @Test
     void playerWithMoreDiscsWins() {
-        Board board = new Board();
-        board.place(new Position(3, 3), Color.BLACK);
-        board.place(new Position(4, 4), Color.BLACK);
-        Game customGame = new Game(board);
-
-        assertEquals(Optional.of(Color.BLACK), customGame.winner());
+        assertEquals(Optional.of(Color.BLACK), gameWhereAllDiscsAre(Color.BLACK).winner());
     }
 
     @Test
     void whiteWinsWithMoreDiscs() {
-        Board board = new Board();
-        board.place(new Position(3, 4), Color.WHITE);
-        board.place(new Position(4, 3), Color.WHITE);
-        Game customGame = new Game(board);
-
-        assertEquals(Optional.of(Color.WHITE), customGame.winner());
+        assertEquals(Optional.of(Color.WHITE), gameWhereAllDiscsAre(Color.WHITE).winner());
     }
 
     @Test
@@ -91,17 +85,11 @@ class GameTest {
 
     @Test
     void winnerGetsTheEmptySquares() {
-        Board board = new Board();
-        board.place(new Position(3, 3), Color.BLACK);
-        board.place(new Position(4, 4), Color.BLACK);
-        Game customGame = new Game(board);
-
-        assertEquals(64, customGame.score(Color.BLACK));
+        assertEquals(64, gameWhereAllDiscsAre(Color.BLACK).score(Color.BLACK));
     }
 
     @Test
     void drawGivesNoEmptySquares() {
         assertEquals(2, game.score(Color.BLACK));
     }
-
 }
