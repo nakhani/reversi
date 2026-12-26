@@ -22,7 +22,7 @@ public class App {
                 }
             }
             System.out.print(formatter.format(board, game.currentPlayer()));
-            System.out.println("Black: " + board.countOf(Color.BLACK) + ", White: " + board.countOf(Color.WHITE));
+            System.out.println("Black: " + game.score(Color.BLACK) + ", White: " + game.score(Color.WHITE));
             System.out.println(game.winner().map(color -> color + " wins!").orElse("Draw!"));
         }
     }
