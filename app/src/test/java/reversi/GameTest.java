@@ -99,4 +99,9 @@ class GameTest {
         assertEquals(64, customGame.score(Color.BLACK));
     }
 
+    @Test
+    void drawGivesNoEmptySquares() {
+        assertEquals(2, game.score(Color.BLACK));
+    }
+
 }
