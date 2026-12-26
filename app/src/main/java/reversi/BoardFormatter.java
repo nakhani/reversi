@@ -14,21 +14,21 @@ public class BoardFormatter {
 
     private String formatRow(Board board, int row, Color player) {
         return (row + 1) + " " + IntStream.range(0, Board.SIZE)
-                .mapToObj(col -> symbol(board,new Position(row, col), player))
+                .mapToObj(col -> symbol(board, new Position(row, col), player))
                 .collect(Collectors.joining(" ")) + "\n";
     }
 
-private String symbol(Board board, Position position, Color player) {
-    Optional<Color> color = board.colorAt(position);
-    if (color.isEmpty()) {
-        if (board.isLegalMove(position, player)) {
-            return "+";
+    private String symbol(Board board, Position position, Color player) {
+        Optional<Color> color = board.colorAt(position);
+        if (color.isEmpty()) {
+            if (board.isLegalMove(position, player)) {
+                return "+";
+            }
+            return ".";
         }
-        return ".";
+        if (color.get() == Color.BLACK) {
+            return "B";
+        }
+        return "W";
     }
-    if (color.get() == Color.BLACK) {
-        return "B";
-    }
-    return "W";
-}
 }

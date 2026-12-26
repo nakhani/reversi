@@ -19,7 +19,7 @@ public class Game {
     }
 
     public boolean isOver() {
-        return board.legalMoves(currentPlayer).isEmpty() && board.legalMoves(currentPlayer.opponent()).isEmpty();
+        return !canMove(currentPlayer) && !canMove(currentPlayer.opponent());
     }
 
     public Optional<Color> winner() {
@@ -41,7 +41,7 @@ public class Game {
 
         board.play(move, currentPlayer);
 
-        if (!board.legalMoves(currentPlayer.opponent()).isEmpty()) {
+        if (canMove(currentPlayer.opponent())) {
             currentPlayer = currentPlayer.opponent();
         }
     }
@@ -53,6 +53,10 @@ public class Game {
             return discs + empty;
         }
         return discs;
+    }
+
+    private boolean canMove(Color color) {
+        return !board.legalMoves(color).isEmpty();
     }
 
 }
