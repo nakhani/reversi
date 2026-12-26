@@ -57,16 +57,13 @@ public class Board {
         if (!contains(move) || colorAt(move).isPresent()) {
             return false;
         }
-        List<Position> flipped = discsToFlip(move, color);
-        return !flipped.isEmpty();
+        return !discsToFlip(move, color).isEmpty();
     }
 
     public void play(Position move, Color color) {
         List<Position> flipped = discsToFlip(move, color);
         place(move, color);
-        for (Position position : flipped) {
-            place(position, color);
-        }
+        flipped.forEach(position -> place(position, color));
     }
 
     public long countOf(Color color) {
