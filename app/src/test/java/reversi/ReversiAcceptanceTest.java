@@ -1,6 +1,7 @@
 package reversi;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.List;
@@ -22,5 +23,18 @@ class ReversiAcceptanceTest {
         assertEquals(Optional.of(Color.BLACK), game.winner());
         assertEquals(64, game.score(Color.BLACK));
         assertEquals(0, game.score(Color.WHITE));
+    }
+
+    @Test
+    void illegalMoveIsRejectedAndSamePlayerTriesAgain() {
+        Game game = new Game();
+        MoveParser parser = new MoveParser();
+        List.of("d3", "c3").forEach(move -> game.play(parser.parse(move)));
+
+        assertThrows(IllegalArgumentException.class, () -> game.play(parser.parse("a1")));
+        assertEquals(Color.BLACK, game.currentPlayer());
+
+        game.play(parser.parse("b3"));
+        assertEquals(Color.WHITE, game.currentPlayer());
     }
 }
