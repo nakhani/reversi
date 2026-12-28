@@ -25,9 +25,6 @@ public class BoardFormatter {
             }
             return ".";
         }
-        if (color.get() == Color.BLACK) {
-            return "B";
-        }
-        return "W";
+        return color.get().symbol();
     }
 }
