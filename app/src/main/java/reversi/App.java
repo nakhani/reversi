@@ -18,7 +18,7 @@ public class App {
                 try {
                     game.play(parser.parse(input));
                 } catch (IllegalArgumentException e) {
-                    System.out.println("Invalid move, try again.");
+                    System.out.println(e.getMessage());
                 }
             }
             System.out.print(formatter.format(board, game.currentPlayer()));

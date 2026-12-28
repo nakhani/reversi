@@ -36,7 +36,7 @@ public class Game {
 
     public void play(Position move) {
         if (!board.isLegalMove(move, currentPlayer)) {
-            throw new IllegalArgumentException("Illegal move");
+            throw new IllegalArgumentException("That square is not a legal move. Pick one marked with +");
         }
 
         board.play(move, currentPlayer);
