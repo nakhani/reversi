@@ -11,6 +11,9 @@ public class MoveParser {
             throw new IllegalArgumentException(FORMAT_HELP);
         }
         int row = text.charAt(1) - '1';
+        if (row < 0 || row >= Board.SIZE) {
+            throw new IllegalArgumentException(FORMAT_HELP);
+        }
         return new Position(row, col);
     }
 }

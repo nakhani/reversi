@@ -22,4 +22,8 @@ class MoveParserTest {
         assertThrows(IllegalArgumentException.class, () -> new MoveParser().parse("i3"));
     }
 
+    @Test
+    void rejectsRowOutsideOneToEight() {
+        assertThrows(IllegalArgumentException.class, () -> new MoveParser().parse("a9"));
+    }
 }
