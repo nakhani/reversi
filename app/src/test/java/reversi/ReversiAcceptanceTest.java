@@ -50,4 +50,23 @@ class ReversiAcceptanceTest {
         assertEquals(Color.WHITE, game.currentPlayer());
         assertFalse(game.isOver());
     }
+
+    @Test
+    void fullGameCanEndInADraw() {
+        Game game = new Game();
+        MoveParser parser = new MoveParser();
+
+        List.of("c4", "c3", "e6", "f4", "e3", "d6", "g5", "g3", "c6", "d2",
+                "c1", "d7", "c5", "f7", "e7", "f5", "c7", "b5", "a4", "b3",
+                "f6", "f2", "h2", "e8", "d3", "a5", "g1", "g4", "g8", "f8",
+                "a2", "e2", "a6", "h5", "c2", "b2", "d8", "b7", "b8", "b6",
+                "b4", "f3", "c8", "a3", "g6", "a8", "a7", "g2", "h1", "a1",
+                "d1", "h3", "b1", "h8", "h4", "g7", "e1", "f1", "h7", "h6")
+                .forEach(move -> game.play(parser.parse(move)));
+
+        assertTrue(game.isOver());
+        assertEquals(Optional.empty(), game.winner());
+        assertEquals(32, game.score(Color.BLACK));
+        assertEquals(32, game.score(Color.WHITE));
+    }
 }
