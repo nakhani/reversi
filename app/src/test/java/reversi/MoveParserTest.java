@@ -17,4 +17,9 @@ class MoveParserTest {
         assertThrows(IllegalArgumentException.class, () -> new MoveParser().parse(""));
     }
 
+    @Test
+    void rejectsColumnOutsideAToH() {
+        assertThrows(IllegalArgumentException.class, () -> new MoveParser().parse("i3"));
+    }
+
 }
