@@ -79,7 +79,7 @@ public class Board {
                 .toList();
     }
 
-    public long emptyCount() {
+    public int emptyCount() {
         return SIZE * SIZE - discs.size();
     }
 }
