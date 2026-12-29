@@ -11,12 +11,11 @@ import java.util.Optional;
 import org.junit.jupiter.api.Test;
 
 class ReversiAcceptanceTest {
+    private final Game game = new Game();
+    private final MoveParser parser = new MoveParser();
 
     @Test
     void shortestGameEndsWithBlackTakingAllDiscs() {
-        Game game = new Game();
-        MoveParser parser = new MoveParser();
-
         List.of("d3", "c3", "b3", "d2", "e1", "d6", "d7", "e3", "f4")
                 .forEach(move -> game.play(parser.parse(move)));
 
@@ -28,8 +27,6 @@ class ReversiAcceptanceTest {
 
     @Test
     void illegalMoveIsRejectedAndSamePlayerTriesAgain() {
-        Game game = new Game();
-        MoveParser parser = new MoveParser();
         List.of("d3", "c3").forEach(move -> game.play(parser.parse(move)));
 
         Position a1 = parser.parse("a1");
@@ -42,9 +39,6 @@ class ReversiAcceptanceTest {
 
     @Test
     void playerWithNoLegalMovesPassesAndOpponentPlaysAgain() {
-        Game game = new Game();
-        MoveParser parser = new MoveParser();
-
         List.of("c4", "c3", "c2", "b2", "e6", "c1", "a1", "a3")
                 .forEach(move -> game.play(parser.parse(move)));
 
@@ -54,9 +48,6 @@ class ReversiAcceptanceTest {
 
     @Test
     void fullGameCanEndInADraw() {
-        Game game = new Game();
-        MoveParser parser = new MoveParser();
-
         List.of("c4", "c3", "e6", "f4", "e3", "d6", "g5", "g3", "c6", "d2",
                 "c1", "d7", "c5", "f7", "e7", "f5", "c7", "b5", "a4", "b3",
                 "f6", "f2", "h2", "e8", "d3", "a5", "g1", "g4", "g8", "f8",
