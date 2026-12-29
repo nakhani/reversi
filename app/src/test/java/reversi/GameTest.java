@@ -35,7 +35,8 @@ class GameTest {
 
     @Test
     void illegalMoveIsRejected() {
-        assertThrows(IllegalArgumentException.class, () -> game.play(new Position(0, 0)));
+        Position corner = new Position(0, 0);
+        assertThrows(IllegalArgumentException.class, () -> game.play(corner));
     }
 
     @Test

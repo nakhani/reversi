@@ -32,7 +32,8 @@ class ReversiAcceptanceTest {
         MoveParser parser = new MoveParser();
         List.of("d3", "c3").forEach(move -> game.play(parser.parse(move)));
 
-        assertThrows(IllegalArgumentException.class, () -> game.play(parser.parse("a1")));
+        Position a1 = parser.parse("a1");
+        assertThrows(IllegalArgumentException.class, () -> game.play(a1));
         assertEquals(Color.BLACK, game.currentPlayer());
 
         game.play(parser.parse("b3"));
