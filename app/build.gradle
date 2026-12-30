@@ -18,9 +18,9 @@ repositories {
 dependencies {
     // Use JUnit Jupiter for testing.
     testImplementation libs.junit.jupiter
+    testImplementation 'net.jqwik:jqwik:1.10.2'
 
     testRuntimeOnly 'org.junit.platform:junit-platform-launcher'
-
 }
 
 // Apply a specific Java toolchain to ease working on different environments.
@@ -42,3 +42,5 @@ tasks.named('test') {
 tasks.named('run') {
     standardInput = System.in
 }
+
+
