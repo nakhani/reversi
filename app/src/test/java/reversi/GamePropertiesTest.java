@@ -24,14 +24,14 @@ class GamePropertiesTest {
             }
             Color player = game.currentPlayer();
             List<Position> moves = board.legalMoves(player);
-            long mineBefore = board.countOf(player);            
-            long theirsBefore = board.countOf(player.opponent());   
+            long mineBefore = board.countOf(player);
+            long theirsBefore = board.countOf(player.opponent());
 
             game.play(moves.get(choice % moves.size()));
 
-            long flipped = theirsBefore - board.countOf(player.opponent());  
-            assertTrue(flipped >= 1);                                      
-            assertEquals(mineBefore + 1 + flipped, board.countOf(player));  
+            long flipped = theirsBefore - board.countOf(player.opponent());
+            assertTrue(flipped >= 1);
+            assertEquals(mineBefore + 1 + flipped, board.countOf(player));
         }
     }
 }
